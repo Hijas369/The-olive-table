@@ -1,0 +1,647 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+:root {
+    font-family: 'DM Sans', sans-serif;
+    color: #29372d;
+    background: #e9e1d4;
+    font-synthesis: none;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+button {
+    font: inherit;
+}
+
+.website {
+    min-height: 100vh;
+    padding: 0 5%;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 35%, #fffdf8 0%, #eee8dc 55%, #dfd5c5 100%);
+}
+
+.topbar {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #d9d0c0;
+}
+
+.brand {
+    text-decoration: none;
+    color: #29372d;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.brand span {
+    color: #b08a55;
+}
+
+.topbar-label,
+.topbar-location {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #817c70;
+}
+
+.topbar-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.status-dot,
+.eyebrow span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ad8957;
+}
+
+.experience {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 0 25px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin-bottom: 24px;
+    color: #898577;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.book-stage {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 2000px;
+}
+
+.menu-book {
+    margin: 0 auto;
+}
+
+
+/* COMMON BOOK PAGE */
+
+.book-page {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #fffdf7;
+    color: #29372d;
+    box-shadow: inset 5px 0 12px rgba(90, 70, 40, 0.035), inset -4px 0 12px rgba(90, 70, 40, 0.035);
+}
+
+
+/* FRONT COVER */
+
+.cover-page {
+    background: #243329;
+    color: white;
+}
+
+.cover-image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #26362b;
+}
+
+.cover-image>img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient( 180deg, rgba(12, 24, 17, 0.25), rgba(12, 24, 17, 0.76)), linear-gradient( 90deg, rgba(12, 24, 17, 0.52), transparent);
+}
+
+.cover-content {
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    right: 8%;
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+.cover-kicker,
+.cover-open-hint {
+    color: #d0b68f;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.cover-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: clamp(35px, 6vw, 54px);
+    line-height: 1.12;
+    margin: 20px 0 12px;
+}
+
+.cover-tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: #e6d7bd;
+}
+
+.cover-divider {
+    width: 55px;
+    height: 1px;
+    background: #c4a477;
+    margin: 24px 0;
+}
+
+.cover-description {
+    max-width: 340px;
+    color: #e1dfd5;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.cover-open-hint {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 34px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(208, 182, 143, 0.65);
+}
+
+.cover-open-hint span {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.cover-image:hover .cover-open-hint span {
+    transform: translate(4px, -4px);
+}
+
+.cover-footer {
+    position: absolute;
+    bottom: 23px;
+    left: 8%;
+    right: 8%;
+    display: flex;
+    justify-content: space-between;
+    color: #e6dece;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    z-index: 3;
+}
+
+.cover-click-area {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+
+/* MENU PAGE */
+
+.menu-page {
+    display: flex;
+    flex-direction: column;
+    padding: 25px 25px 19px;
+    background: linear-gradient( 90deg, #eee7d9 0%, #fffdf7 5%, #fffdf7 95%, #eee7d9 100%);
+}
+
+.page-top,
+.page-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #918b7d;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.page-heading {
+    text-align: center;
+    margin: 20px 0 17px;
+    flex-shrink: 0;
+}
+
+.page-kicker {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    color: #aa895b;
+}
+
+.page-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 39px);
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #29372d;
+    margin: 8px 0 6px;
+}
+
+.heading-decoration {
+    width: 42px;
+    height: 1px;
+    background: #b49365;
+    margin: 10px auto;
+}
+
+.page-heading>p:last-child {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: #898477;
+    margin: 0;
+}
+
+
+/* 3D FOOD CARDS */
+
+.food-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1;
+    min-height: 0;
+}
+
+.food-card {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr);
+    align-items: center;
+    gap: 13px;
+    min-height: 0;
+    flex: 1;
+    padding: 7px;
+    overflow: hidden;
+    border: 1px solid rgba(177, 151, 111, 0.2);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #e9dfce, #d8c8b2);
+    box-shadow: 0 5px 10px rgba(62, 54, 39, 0.07), 0 12px 22px rgba(62, 54, 39, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transform: perspective(700px) rotateX(0deg) rotateY(0deg);
+    animation: none;
+    animation-delay: 0s;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.food-card:hover {
+    z-index: 3;
+    transform: perspective(700px) translateY(-3px) rotateX(1.5deg) rotateY(-1.5deg);
+    box-shadow: 0 9px 15px rgba(62, 54, 39, 0.1), 0 18px 28px rgba(62, 54, 39, 0.1);
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: perspective(700px) translateY(18px) rotateX(5deg);
+    }
+    to {
+        opacity: 1;
+        transform: perspective(700px) translateY(0) rotateX(0);
+    }
+}
+
+.food-card-image {
+    position: relative;
+    height: 100%;
+    min-height: 66px;
+    max-height: 82px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #ded4c3;
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.15);
+}
+
+.food-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.food-card:hover .food-card-image img {
+    transform: scale(1.09);
+}
+
+.food-number {
+    position: absolute;
+    bottom: 5px;
+    left: 7px;
+    color: white;
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 5px #000;
+}
+
+.food-info {
+    min-width: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.food-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 600;
+    color: #2d3b30;
+    margin: 0 0 5px;
+}
+
+.food-info p {
+    color: #817c70;
+    font-size: 9px;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.food-price {
+    color: #9b7747;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+.card-shine {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient( 115deg, transparent 25%, rgba(255, 255, 255, 0.32) 48%, transparent 68%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+}
+
+.food-card:hover .card-shine {
+    transform: translateX(120%);
+}
+
+.page-bottom {
+    flex-shrink: 0;
+    border-top: 1px solid #e4ddcf;
+    padding-top: 12px;
+    margin-top: 13px;
+    font-size: 7px;
+}
+
+
+/* CLOSING PAGE */
+
+.closing-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 9%;
+    text-align: center;
+    background: radial-gradient(circle at center, #fffdf7, #e9dfcf);
+}
+
+.closing-decoration {
+    font-size: 44px;
+    color: #ad8957;
+    margin-bottom: 15px;
+}
+
+.closing-page h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #29382c;
+    margin: 20px 0;
+}
+
+.closing-message {
+    max-width: 340px;
+    color: #7d7a6f;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.closing-line {
+    width: 55px;
+    height: 1px;
+    background: #b49365;
+    margin: 22px auto;
+}
+
+.closing-contact {
+    color: #7d7a6f;
+    font-size: 11px;
+    margin: 5px;
+}
+
+.closing-footer {
+    position: absolute;
+    bottom: 25px;
+    color: #a18c6e;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+
+/* PAGE NAVIGATION */
+
+.side-nav {
+    position: absolute;
+    top: 50%;
+    z-index: 20;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 48px;
+    border: 1px solid rgba(157, 128, 86, 0.3);
+    border-radius: 50%;
+    background: rgba(255, 253, 247, 0.94);
+    color: #344234;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    box-shadow: 0 5px 15px rgba(50, 45, 35, 0.1);
+}
+
+.side-prev {
+    left: -48px;
+}
+
+.side-next {
+    right: -48px;
+}
+
+.side-nav:hover:not(:disabled) {
+    background: #29382c;
+    color: white;
+    transform: translateY(-50%) scale(1.07);
+}
+
+.side-nav:disabled {
+    opacity: 0.2;
+    cursor: not-allowed;
+}
+
+.bottom-note {
+    text-align: center;
+    margin-top: 25px;
+    color: #948d7e;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .website {
+        padding: 0 13px;
+    }
+    .topbar {
+        height: 62px;
+    }
+    .brand {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+    .topbar-label {
+        font-size: 7px;
+        letter-spacing: 0.8px;
+        gap: 5px;
+    }
+    .topbar-location {
+        display: none;
+    }
+    .experience {
+        padding-top: 24px;
+    }
+    .eyebrow {
+        font-size: 7px;
+        letter-spacing: 2px;
+        margin-bottom: 18px;
+    }
+    .book-stage {
+        max-width: 100%;
+    }
+    .menu-page {
+        padding: 21px 13px 15px;
+    }
+    .page-top {
+        font-size: 6px;
+        letter-spacing: 1px;
+    }
+    .page-heading {
+        margin: 17px 0 14px;
+    }
+    .page-heading h1 {
+        font-size: clamp(23px, 7vw, 32px);
+    }
+    .page-heading>p:last-child {
+        font-size: 11px;
+    }
+    .food-list {
+        gap: 8px;
+    }
+    .food-card {
+        grid-template-columns: 88px minmax(0, 1fr);
+        gap: 9px;
+        padding: 6px;
+        border-radius: 12px;
+    }
+    .food-card-image {
+        min-height: 60px;
+        max-height: 76px;
+        border-radius: 8px;
+    }
+    .food-info h2 {
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+    .food-info p {
+        font-size: 8px;
+        line-height: 1.35;
+    }
+    .food-price {
+        font-size: 11px;
+        margin-top: 4px;
+    }
+    .page-bottom {
+        font-size: 6px;
+        padding-top: 9px;
+        margin-top: 10px;
+        letter-spacing: 0.6px;
+    }
+    .side-nav {
+        width: 29px;
+        height: 36px;
+        font-size: 23px;
+    }
+    .side-prev {
+        left: 2px;
+    }
+    .side-next {
+        right: 2px;
+    }
+    .cover-content {
+        left: 7%;
+        right: 7%;
+    }
+    .cover-content h1 {
+        font-size: 37px;
+    }
+    .cover-description {
+        font-size: 10px;
+    }
+    .cover-footer {
+        font-size: 6px;
+        letter-spacing: 1px;
+    }
+    .bottom-note {
+        font-size: 7px;
+        letter-spacing: 1.5px;
+        margin-top: 20px;
+    }
+    .closing-page h1 {
+        font-size: 34px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
